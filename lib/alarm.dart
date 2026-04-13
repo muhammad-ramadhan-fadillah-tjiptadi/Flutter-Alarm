@@ -20,7 +20,7 @@ class _AlarmPageState extends State<AlarmPage> {
       body: Column(
         children: [
           Padding(
-            padding: EdgeInsetsGeometry.only(top: 30),
+            padding: EdgeInsets.only(top: 30),
             child: Center(
               child: Icon(
                 Icons.alarm,
