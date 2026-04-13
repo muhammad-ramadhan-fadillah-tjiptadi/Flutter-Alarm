@@ -17,14 +17,14 @@ class _ListAlarmState extends State<ListAlarm> {
     return Scaffold(
       appBar: AppBar(
         title: Text("My Alarm List"),
-        backgroundColor: Colors.teal[400],
+        backgroundColor: Colors.blue[200],
       ),
       body: 
       ListView.builder(
-        itemCount: 200,
+        itemCount: 10,
         itemBuilder: (context, index) {
        return Padding(
-              padding: EdgeInsetsGeometry.all(10),
+              padding: EdgeInsets.all(10),
           child: Column(
           children: [
             Card(
@@ -49,7 +49,7 @@ class _ListAlarmState extends State<ListAlarm> {
                 //   Icons.toggle_off
                 // ),
                 Switch(
-                  activeColor: Colors.green,
+                  activeThumbColor: Colors.blue,
                   value: isOn, 
                   onChanged: (value) {
                     setState(() {

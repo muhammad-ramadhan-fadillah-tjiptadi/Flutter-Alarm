@@ -15,7 +15,7 @@ class _StopWatchPageState extends State<StopWatchPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.pink[200],
+        backgroundColor: Colors.blue[200],
         title: Text("StopWatch"),
         actionsPadding: EdgeInsets.only(right: 20),
         actions: [Icon(Icons.more_vert_outlined)],
@@ -79,7 +79,7 @@ class _StopWatchPageState extends State<StopWatchPage> {
                     },
                     child: Icon(Icons.refresh, size: 30, color: Colors.grey),
                   ),
-                  SizedBox(width: 30),
+                  SizedBox(width: 10),
                   InkWell(
                     onTap: () {
                       setState(() {

@@ -46,7 +46,7 @@ class _EditAlarmState extends State<EditAlarm> {
                 style: TextStyle(fontSize: 15),
               ),
               trailing: Switch(
-                activeColor: Colors.blue[700],
+                activeThumbColor: Colors.blue[700],
                 value: isOn,
                 onChanged: (value) {
                   setState(() {
@@ -83,7 +83,7 @@ class _EditAlarmState extends State<EditAlarm> {
                 style: TextStyle(fontSize: 15),
               ),
               trailing: Switch(
-                activeColor: Colors.blue[700],
+                activeThumbColor: Colors.blue[700],
                 value: isOn2,
                 onChanged: (value) {
                   setState(() {

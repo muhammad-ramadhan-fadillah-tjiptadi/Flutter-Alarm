@@ -46,7 +46,7 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.pink[200],
+        backgroundColor: Colors.blue[200],
         title: Text("MyAlarm"),
         leading: Icon(Icons.circle_notifications),
       ),
@@ -64,20 +64,19 @@ class _MyHomePageState extends State<MyHomePage> {
           // multiple child, menampung banyak widget
           Column(
             children: [
-              Image.network("https://cdn.pixabay.com/photo/2026/03/17/13/03/13-03-34-746_1280.png",
-              height: 200,
-              width: 200,
+              Icon(Icons.alarm,
+                size: 100,
+                color: Colors.blue,
               ),
               // Image.asset("assets/foto/bakso.jpg",
               //   height: 90,
               //   width: 90,
               // ),
               Padding(
-                padding: EdgeInsetsGeometry.only(left: 30, top: 30),
+                padding: EdgeInsets.only(left: 30, top: 5),
                 child: Text(
                   "10 : 42 WIB",
                   style: TextStyle(
-                    color: Colors.blue[800],
                     fontSize: 50,
                     fontWeight: FontWeight.bold,
                     fontFamily: 'Antquab' //manual font
@@ -93,7 +92,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Padding(
-                    padding: EdgeInsetsGeometry.only(right: 5.0),
+                    padding: EdgeInsets.only(right: 5.0),
                     child: ElevatedButton(
                     onPressed: () {
                       debugPrint("Tombol alarm ditekan!");
@@ -111,7 +110,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
               ),
               Padding(
-                padding: EdgeInsetsGeometry.only(left: 5.0),
+                padding: EdgeInsets.only(left: 5.0),
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.push(

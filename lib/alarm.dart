@@ -13,7 +13,7 @@ class _AlarmPageState extends State<AlarmPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.pink[200],
+        backgroundColor: Colors.blue[200],
         title: Text("Set Your Alarm"),
         leading: Icon(Icons.access_alarm_rounded),
       ),
@@ -25,7 +25,7 @@ class _AlarmPageState extends State<AlarmPage> {
               child: Icon(
                 Icons.alarm,
                 size: 100,
-                color: Colors.deepOrange,
+                color: Colors.blue,
               )
             ),
           ),
