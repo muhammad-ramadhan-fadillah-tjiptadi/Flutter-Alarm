@@ -9,8 +9,7 @@ class ListAlarm extends StatefulWidget {
 }
 
 class _ListAlarmState extends State<ListAlarm> {
-  bool isOn = false;
-  bool isOn2 = false;
+  List<bool> isAlarmsOn = List.generate(10, (index) => false);
 
   @override
   Widget build(BuildContext context) {
@@ -50,10 +49,10 @@ class _ListAlarmState extends State<ListAlarm> {
                 // ),
                 Switch(
                   activeThumbColor: Colors.blue,
-                  value: isOn, 
+                  value: isAlarmsOn[index], 
                   onChanged: (value) {
                     setState(() {
-                      isOn = value;
+                      isAlarmsOn[index] = value;
                     });
                   })
               ),

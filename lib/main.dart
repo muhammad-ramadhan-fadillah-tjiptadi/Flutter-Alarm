@@ -47,85 +47,65 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.blue[200],
+        centerTitle: true,
         title: Text("MyAlarm"),
         leading: Icon(Icons.circle_notifications),
       ),
-      body:
-          // membuat button
-          // ElevatedButton(onPressed: () {}, child: Text("Data")),
-          // );
-          // widget single
-          // Center(
-          //  child: ElevatedButton(
-          //   onPressed: null,
-          //   child: Text("click me!")
-          // ),
-          // )
-          // multiple child, menampung banyak widget
-          Column(
-            children: [
-              Icon(Icons.alarm,
-                size: 100,
-                color: Colors.blue,
-              ),
-              // Image.asset("assets/foto/bakso.jpg",
-              //   height: 90,
-              //   width: 90,
-              // ),
-              Padding(
-                padding: EdgeInsets.only(left: 30, top: 5),
-                child: Text(
-                  "10 : 42 WIB",
-                  style: TextStyle(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.alarm,
+              size: 100,
+              color: Colors.blue,
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: 5),
+              child: Text(
+                "10 : 42 WIB",
+                style: TextStyle(
                     fontSize: 50,
                     fontWeight: FontWeight.bold,
                     fontFamily: 'Antquab' //manual font
-                  ),
-                ),
+                    ),
               ),
-              Text("Google Fonts",
-                style: GoogleFonts.abyssinicaSil(
-                  fontSize: 20
-                ),
-              ),
-              Row (
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(right: 5.0),
-                    child: ElevatedButton(
+            ),
+            Text(
+              "Google Fonts",
+              style: GoogleFonts.abyssinicaSil(fontSize: 20),
+            ),
+            SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(right: 5.0),
+                  child: ElevatedButton(
                     onPressed: () {
                       debugPrint("Tombol alarm ditekan!");
-
-                  //pindah halaman ada 2: maju->push, mundur->pop
-                  // pindah halaman maju
-                    Navigator.push(
-                      context, 
-                        MaterialPageRoute(
-                          builder: (context) => AlarmPage()
-                        )
-                    );
-                  },
-                  child: Text("Buat Alarm"),
+                      Navigator.push(context,
+                          MaterialPageRoute(builder: (context) => AlarmPage()));
+                    },
+                    child: Text("New Alarm"),
+                  ),
                 ),
-              ),
-              Padding(
-                padding: EdgeInsets.only(left: 5.0),
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context, 
-                        MaterialPageRoute(
-                          builder: (context) => StopWatchPage()
-                        )
-                    );
-                  }, 
-                  child: Text("StopWatch")
+                Padding(
+                  padding: EdgeInsets.only(left: 5.0),
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => StopWatchPage()));
+                    },
+                    child: Text("StopWatch"),
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

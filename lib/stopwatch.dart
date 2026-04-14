@@ -8,8 +8,8 @@ class StopWatchPage extends StatefulWidget {
 }
 
 class _StopWatchPageState extends State<StopWatchPage> {
-  int jam = 15;
-  int menit = 10;
+  int jam = 0;
+  int menit = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -21,88 +21,67 @@ class _StopWatchPageState extends State<StopWatchPage> {
         actions: [Icon(Icons.more_vert_outlined)],
       ),
 
-      body: 
-      // ListView(
-      //   children: [
-      //     Text("Data 1")
-      //   ],
-      // )
-      // ListView.builder(
-      //   itemCount: 90,
-      //   itemBuilder: (context, index) {
-      //     return Text("Data 1");
-      //   },
-      // ), 
-      Center(
-        // padding: EdgeInsets.only(top: 80, left: 80),
-        child: Padding(
-          padding: EdgeInsets.only(top: 50, bottom: 200),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 150,
-                height: 150,
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.blueGrey),
-                  // color: Colors.amberAccent,
-                  shape: BoxShape.circle,
-                  // image: DecorationImage(image:
-                  // AssetImage("assets/gambar/stopWatch.jpeg"),
-                  // fit: BoxFit.cover
-                  // )
+      body: SingleChildScrollView(
+        child: Center(
+          child: Padding(
+            padding: EdgeInsets.only(top: 50, bottom: 50),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 150,
+                  height: 150,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.blueGrey),
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text("${jam.toString().padLeft(2, '0')}", style: TextStyle(fontSize: 25)),
+                      Text(":", style: TextStyle(fontSize: 25)),
+                      Text("${menit.toString().padLeft(2, '0')}", style: TextStyle(fontSize: 25)),
+                    ],
+                  ),
                 ),
-                alignment: Alignment.center,
-                child: Row( // diperbaiki dari children jadi Row
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text("$jam", style: TextStyle(fontSize: 25)),
-                    Text(":", style: TextStyle(fontSize: 25)),
-                    Text("$menit", style: TextStyle(fontSize: 25)),
-                  ],
+                SizedBox(height: 50),
+                Padding(
+                  padding: EdgeInsets.only(top: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          setState(() {
+                            jam = 0;
+                            menit = 0;
+                          });
+                        },
+                        child: Icon(Icons.refresh, size: 30, color: Colors.grey),
+                      ),
+                      SizedBox(width: 10),
+                      InkWell(
+                        onTap: () {
+                          setState(() {
+                            jam = jam + 1;
+                            if (jam == 60) {
+                              jam = 0;
+                            }
+                          });
+                        },
+                        child: Icon(Icons.play_arrow, size: 50),
+                      ),
+                      SizedBox(width: 30),
+                      InkWell(
+                        onTap: () {},
+                        child: Icon(Icons.alarm_on, size: 30, color: Colors.grey),
+                      ),
+                    ],
+                  ),
                 ),
-                // child: Image.asset("assets/gambar/stopWatch.jpeg"),
-              ),
-
-              SizedBox(height: 50),
-              Padding(
-                padding: EdgeInsets.only(top:100),
-                child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  InkWell(
-                    onTap: () {
-                      setState(() {
-                        jam = 0;
-                        menit = 0;
-                      });
-                    },
-                    child: Icon(Icons.refresh, size: 30, color: Colors.grey),
-                  ),
-                  SizedBox(width: 10),
-                  InkWell(
-                    onTap: () {
-                      setState(() {
-                        menit = menit + 1;
-                        jam = jam + 1;
-                        // if(menit == 60) {
-                        //   menit = 0;
-                        //   jam = jam + 1;
-                        // }
-                      });
-                    },
-                    child: Icon(Icons.play_arrow, size: 50),
-                  ),
-                  SizedBox(width: 30),
-                  InkWell(
-                    onTap: () {},
-                    child: Icon(Icons.alarm_on, size: 30, color: Colors.grey),
-                  ),
-                ],
-              ),
-              ),
-
-            ],
+              ],
+            ),
           ),
         ),
       ),
